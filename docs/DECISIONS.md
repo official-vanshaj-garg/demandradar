@@ -121,3 +121,9 @@ The current classifier and clustering are deterministic. No production AI model,
 Cloudflare Workers is the public-demo host while TanStack Start SSR remains the application runtime. Security and noindex headers are applied at the Worker response boundary.
 
 The public build explicitly uses the SVG renderer. `VITE_*` values are browser-public, generated `dist/server/.dev.vars` is local preview output that must not be manually published, and no database, auth, production AI, or map-provider work is added in this layer.
+
+## Decision 017 - Run unit tests in the required Build check
+
+The existing `Build` job runs `bun test` after the frozen install on pull requests to `main` and pushes to `main`. A failing test fails the required check without changing branch protection.
+
+Keep the test step separate from `bun run validate` so failures are visible in CI. Run both commands locally. The README describes demonstrated prototype behavior and distinguishes it from unverified deployment and commercial claims.
